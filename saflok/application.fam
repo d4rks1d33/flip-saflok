@@ -1,0 +1,28 @@
+App(
+    appid="saflok",
+    name="Saflok",
+    apptype=FlipperAppType.MENUEXTERNAL,
+    targets=["f7"],
+    entry_point="saflok_app",
+    icon="A_Saflok_14",
+    stack_size=5 * 1024,
+    order=30,
+    resources="resources",
+    sources=[
+        "*.c*",
+        "!plugins",
+        "!saflok_cli.c",
+    ],
+    fap_libs=["assets", "mbedtls"],
+    fap_icon="icon.png",
+    flags=["UnloadAssetPacks"],
+)
+
+App(
+    appid="cli_saflok",
+    targets=["f7"],
+    apptype=FlipperAppType.PLUGIN,
+    entry_point="cli_saflok_ep",
+    requires=["cli"],
+    sources=["saflok_cli.c"],
+)
